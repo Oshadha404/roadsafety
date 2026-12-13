@@ -156,7 +156,7 @@ const Main = () => {
     { id: 'zone04', title: 'Zone 04', image: Zone4 },
   ].map((zone) => ({
     ...zone,
-    locked: true,
+    locked: false,
   }));
 
   return (
@@ -199,27 +199,19 @@ const Main = () => {
 
           <Col xs={24} sm={12} md={12} lg={6} xl={6} key="final">
             <Card
-              hoverable
+              hoverable={false}
               cover={<img alt="Final zone" src={FinalZone} />}
-              className="zone-card final-zone-card"
+              className="zone-card locked-card final-zone-card"
               actions={[
                 <Button
-                  type="primary"
-                  onClick={() => handleZoneClick('final')}
-                  className="zone-button"
+                  disabled
+                  className="zone-button locked-button"
                 >
-                  Select Zone
-                  <motion.span
-                    initial={{ x: 0 }}
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 0.5, repeat: Infinity, repeatType: 'reverse' }}
-                  >
-                    <DoubleRightOutlined />
-                  </motion.span>
+                  Locked <LockOutlined />
                 </Button>
               ]}
             >
-              <Meta title="Final zone" />
+              <Meta title="Final zone" description="Locked Zone" />
             </Card>
           </Col>
         </Row>
